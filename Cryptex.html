@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crypto Investment Program</title>
+  <meta name="description" content="Transparent crypto mining investment opportunity." />
+  <link rel="stylesheet" href="Cryptex.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>Crypto Investment Program</h1>
+        <p class="tagline">Transparent • Verifiable • Performance-driven</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#tiers">Tiers</a>
+      <a href="#how">How it works</a>
+      <a class="cta" href="#invest">Invest</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <h2>Participate in a Real Crypto Mining Operation</h2>
+        <p class="lead">
+          Our infrastructure-focused mining program allows public participants
+          to contribute capital and receive payouts based on operational performance.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#invest" class="btn">Start Investing</a>
+          <a href="mailto:info@example.com" class="btn ghost">Contact Us</a>
+        </div>
+
+        <ul class="quick-facts">
+          <li><strong>Status:</strong> Active mining operation</li>
+          <li><strong>Payouts:</strong> Crypto → Crypto</li>
+          <li><strong>Transparency:</strong> Wallet verified</li>
+          <li><strong>Upgrade cycle:</strong> Periodic hardware scaling</li>
+        </ul>
+      </div>
+
+      <div class="hero-right" id="invest">
+        <div class="card">
+          <h3>Select Investment Amount</h3>
+          <p class="small">Choose a tier and continue to registration.</p>
+
+          <div class="tiers-grid">
+            <button class="tier" data-amount="100">$100</button>
+            <button class="tier" data-amount="500">$500</button>
+            <button class="tier" data-amount="1000">$1,000</button>
+            <button class="tier" data-amount="5000">$5,000</button>
+            <button class="tier" data-amount="10000">$10,000</button>
+            <button class="tier" data-amount="25000">$25,000</button>
+          </div>
+
+          <div class="selection">
+            <p>Selected amount:</p>
+            <strong id="selected">None</strong>
+          </div>
+
+          <a id="continueBtn" class="btn full disabled">Continue</a>
+
+          <p class="small note">
+            After submitting the form, you will receive official wallet details.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section container">
+    <h2>About the Program</h2>
+    <p>
+      We operate dedicated crypto mining infrastructure focused on efficiency,
+      uptime, and long-term scalability. Public participants contribute capital
+      to expand operations and receive performance-based payouts.
+    </p>
+  </section>
+
+  <!-- TIERS -->
+  <section id="tiers" class="section container">
+    <h2>Investment Tiers</h2>
+    <div class="table-wrap">
+      <table class="tiers-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Capital Range</th>
+            <th>Payout Window</th>
+            <th>Risk Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Starter</td>
+            <td>$100 – $500</td>
+            <td>Short-term</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>Growth</td>
+            <td>$1,000 – $10,000</td>
+            <td>Mid-term</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>Professional</td>
+            <td>$25,000+</td>
+            <td>Long-term</td>
+            <td>Lower</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="section container">
+    <h2>How It Works</h2>
+    <ol class="steps">
+      <li>Select an investment tier.</li>
+      <li>Complete the registration form.</li>
+      <li>Send funds to the verified wallet.</li>
+      <li>Receive payouts in the same crypto asset.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Crypto Investment Program</p>
+    <p class="small">
+      Disclaimer: Cryptocurrency investments involve risk. This website is
+      informational and does not constitute financial advice.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const tiers = document.querySelectorAll('.tier');
+  const selected = document.getElementById('selected');
+  const btn = document.getElementById('continueBtn');
+
+  tiers.forEach(t => {
+    t.addEventListener('click', () => {
+      tiers.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      selected.textContent = `$${t.dataset.amount}`;
+      btn.classList.remove('disabled');
+      btn.href = 'https://forms.google.com'; // replace later
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
